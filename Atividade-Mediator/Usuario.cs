@@ -10,15 +10,22 @@ namespace Atividade_Mediator
     {
         public string nome;      
 
+        public Usuario(string nome)
+        {
+            this.nome = nome;
+        }
+
         public void SendMSG(string msg)
         {
             mediador.Notify(this, msg);
+
+            Console.WriteLine($"[{nome.ToUpper()}]: Mensagem enviada.");
         }
 
         public void ReceiveMSG(Colaborador user, string msg)
         {
             Usuario pessoa = (Usuario)user;
-            Console.WriteLine($"[{nome.ToUpper()}]: Mensagem recebida de {pessoa.nome}");
+            Console.WriteLine($"[{nome.ToUpper()}]: Mensagem ({msg}) recebida de {pessoa.nome}");
         }
     }
 }

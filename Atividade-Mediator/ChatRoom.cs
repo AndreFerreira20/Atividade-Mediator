@@ -8,8 +8,11 @@ namespace Atividade_Mediator
 {
     internal class ChatRoom : Mediador
     {
-        private List<Colaborador> usuarios;
+        private List<Colaborador> usuarios = new List<Colaborador> { };
 
+        public ChatRoom() { }
+
+        
         public void Register(Colaborador user)
         {
             foreach (Colaborador usuario in usuarios)
@@ -27,6 +30,7 @@ namespace Atividade_Mediator
 
             usuarios.Add(user);
         }
+        
 
         public void Notify(Colaborador usuario, string msg)
         {
@@ -42,6 +46,8 @@ namespace Atividade_Mediator
 
                 recebe.ReceiveMSG(pessoa, msg);
             }
+
+            Console.WriteLine("\n\n");
         }
     }
 }

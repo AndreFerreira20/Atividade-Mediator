@@ -12,6 +12,7 @@ namespace Atividade_Mediator
     
         public void SetMediador(Mediador mediador)
         {
+            this.mediador = mediador;
             mediador.Register(this);
         }
         
