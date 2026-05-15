@@ -8,7 +8,8 @@ namespace Atividade_Mediator
 {
     public interface Mediador
     {
-        public void Notify(Colaborador user, string msg);
+        void Notify(Colaborador user, string msg);
+        void Register(Colaborador user);
 
     }
 }

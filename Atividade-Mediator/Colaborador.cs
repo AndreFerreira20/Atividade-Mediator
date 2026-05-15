@@ -8,11 +8,12 @@ namespace Atividade_Mediator
 {
     public abstract class Colaborador
     {
-        private Mediador mediador;
+        protected Mediador mediador;
     
         public void SetMediador(Mediador mediador)
         {
-            this.mediador = mediador;
+            mediador.Register(this);
         }
+        
     }
 }
